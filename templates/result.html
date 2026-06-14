@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block title %}评估结果{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>评估结果</h2>
+    <p><strong>视频名称：</strong>{{ record.video_name }}</p>
+    <p><strong>难度系数 DD：</strong>{{ "%.2f"|format(record.dd) }}</p>
+    <p><strong>最终预测得分：</strong>{{ "%.2f"|format(record.final_score) }}</p>
+    <p><strong>评估时间：</strong>{{ record.created_at }}</p>
+    <p>
+        <em>
+            本结果由基于 MTL-AQA 数据集训练的模型对用户上传视频进行预测生成，
+            可作为动作质量分析参考，不代表正式比赛裁判结论。
+        </em>
+    </p>
+</div>
+
+<div class="card">
+    <h3>阶段评分</h3>
+    <div class="stage-list">
+        <div class="stage-item">
+            <span>起跳阶段</span>
+            <strong>{{ "%.2f"|format(record.stage_scores[0]) }}</strong>
+        </div>
+        <div class="stage-item">
+            <span>空中阶段</span>
+            <strong>{{ "%.2f"|format(record.stage_scores[1]) }}</strong>
+        </div>
+        <div class="stage-item">
+            <span>入水阶段</span>
+            <strong>{{ "%.2f"|format(record.stage_scores[2]) }}</strong>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <h3>时间注意力曲线</h3>
+    {% if record.attention_plot_web_path %}
+        <img class="plot-img" src="{{ record.attention_plot_web_path }}" alt="时间注意力曲线">
+    {% else %}
+        <p>暂无注意力曲线图。</p>
+    {% endif %}
+</div>
+
+<div class="card">
+    <h3>智能解释</h3>
+    <div class="explanation-box">
+        {{ record.explanation | replace('\n', '<br>') | safe }}
+    </div>
+</div>
+
+<style>
+    .hint-text {
+        color: #666;
+        font-size: 14px;
+        line-height: 1.7;
+        margin-bottom: 16px;
+    }
+
+    .plot-img {
+        width: 100%;
+        max-height: 360px;
+        object-fit: contain;
+        border-radius: 10px;
+        border: 1px solid #ddd;
+        background: #fff;
+    }
+
+    .explanation-box {
+        width: 100%;
+        height: auto !important;
+        min-height: 180px;
+        max-height: none !important;
+        overflow: visible !important;
+
+        box-sizing: border-box;
+        padding: 18px 20px;
+        margin-top: 12px;
+
+        background: #fafafa;
+        border: 1px solid #e5e7eb;
+        border-radius: 12px;
+
+        white-space: normal;
+        word-break: break-word;
+        overflow-wrap: break-word;
+
+        line-height: 1.9;
+        font-size: 15px;
+        color: #333;
+    }
+
+    .explanation-box p,
+    .explanation-box div,
+    .explanation-box span {
+        max-height: none !important;
+        overflow: visible !important;
+    }
+
+    @media (max-width: 900px) {
+        .plot-img {
+            max-height: none;
+        }
+
+        .explanation-box {
+            padding: 16px;
+            font-size: 14px;
+        }
+    }
+</style>
+{% endblock %}

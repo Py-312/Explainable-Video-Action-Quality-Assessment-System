@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}登录{% endblock %}
+
+{% block content %}
+<div class="card auth-card">
+    <h2>用户登录</h2>
+    <form method="post">
+        <label>用户名</label>
+        <input type="text" name="username" placeholder="请输入用户名" required>
+
+        <label>密码</label>
+        <input type="password" name="password" placeholder="请输入密码" required>
+
+        <button type="submit">登录</button>
+    </form>
+
+    <p class="hint">
+        还没有账号？<a href="{{ url_for('register') }}">去注册</a>
+    </p>
+</div>
+{% endblock %}

@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}视频上传{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>上传跳水视频</h2>
+    <form method="post" enctype="multipart/form-data">
+        <label>选择本地视频文件</label>
+        <input type="file" name="video" accept="video/*" required>
+
+        <label>动作难度系数 DD</label>
+        <input type="text" name="dd" placeholder="例如 3.0" required>
+
+        <button type="submit">开始评估</button>
+    </form>
+</div>
+
+<div class="card">
+    <h3>上传说明</h3>
+    <ul>
+        <li>支持上传任意本地跳水视频，不要求属于 MTL-AQA 数据集。</li>
+        <li>建议视频中只包含一个完整跳水动作，从起跳到入水尽量完整。</li>
+        <li>请手动输入对应动作的难度系数 DD。</li>
+        <li>若视频拍摄角度、清晰度或内容与训练数据差异较大，评估结果可能存在偏差。</li>
+    </ul>
+</div>
+{% endblock %}

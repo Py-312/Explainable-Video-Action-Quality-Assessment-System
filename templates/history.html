@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}历史记录{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>历史记录</h2>
+    {% if records %}
+        <table class="history-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>视频名称</th>
+                    <th>DD</th>
+                    <th>最终得分</th>
+                    <th>最弱阶段</th>
+                    <th>不确定性</th>
+                    <th>时间</th>
+                    <th>查看</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for r in records %}
+                <tr>
+                    <td>{{ r.id }}</td>
+                    <td>{{ r.video_name }}</td>
+                    <td>{{ "%.2f"|format(r.dd) }}</td>
+                    <td>{{ "%.2f"|format(r.final_score) }}</td>
+                    <td>{{ r.worst_stage_name }}</td>
+                    <td>{{ "%.4f"|format(r.uncertainty) }}</td>
+                    <td>{{ r.created_at }}</td>
+                    <td><a class="btn-link" href="{{ url_for('result', record_id=r.id) }}">查看结果</a></td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>暂无历史记录。</p>
+    {% endif %}
+</div>
+{% endblock %}
